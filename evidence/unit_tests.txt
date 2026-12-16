@@ -1,0 +1,11 @@
+test_incorrect_row_count (test_app.ResultTests.test_incorrect_row_count) ... ok
+test_invalid_import_preserves_old_database (test_app.ResultTests.test_invalid_import_preserves_old_database) ... ok
+test_malformed_and_injection (test_app.ResultTests.test_malformed_and_injection) ... ok
+test_release_gate (test_app.ResultTests.test_release_gate) ... ok
+test_valid_identity (test_app.ResultTests.test_valid_identity) ... ok
+test_wrong_identity_and_unknown_seat_identical (test_app.ResultTests.test_wrong_identity_and_unknown_seat_identical) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.022s
+
+OK
