@@ -1,0 +1,15 @@
+digraph Runtime {
+ graph [rankdir=LR bgcolor="transparent" nodesep=.3 ranksep=.43 pad=.12]
+ node [shape=box style="rounded,filled" fillcolor="#EDF4F7" color="#4B7086" fontname="DejaVu Sans" fontsize=12 margin=".15,.10"]
+ edge [color="#527189" fontname="DejaVu Sans" fontsize=9 arrowsize=.75]
+ C [label="Student / Postman"]
+ H [label="HTTP server\nrequest threads"]
+ S [label="Results service\nvalidation + release"]
+ R [label="Repository\nread-only SQL"]
+ D [shape=cylinder label="SQLite\nseat index" fillcolor="#DFEDE5"]
+ C -> H [label="POST JSON"]
+ H -> S [label="lookup"]
+ S -> R [label="valid input"]
+ R -> D [label="query"]
+ H -> C [label="200 / 400 /\n404 / 503" constraint=false]
+}

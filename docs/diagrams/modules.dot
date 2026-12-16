@@ -1,0 +1,17 @@
+digraph Modules {
+ graph [rankdir=TB bgcolor="transparent" nodesep=.30 ranksep=.42 pad=.12]
+ node [shape=box style="rounded,filled" fillcolor="#EDF4F7" color="#4B7086" fontname="DejaVu Sans" fontsize=13 margin=".16,.11"]
+ edge [color="#527189" fontname="DejaVu Sans" fontsize=10 arrowsize=.75]
+ API [label="HTTP adapter\napp.py"]
+ S [label="Lookup policy\nservice.py"]
+ R [label="Persistence adapter\nrepository.py"]
+ D [shape=cylinder label="SQLite\nresults.db" fillcolor="#DFEDE5"]
+ I [label="Offline generator / importer\ndata.py"]
+ B [label="Benchmark only\nbenchmark.py + baseline.py" fillcolor="#F4EBDD"]
+ API -> S [label=" calls"]
+ S -> R [label=" delegates"]
+ R -> D [label=" reads"]
+ I -> D [label=" writes offline"]
+ B -> API [label=" tests via HTTP" style=dashed]
+ {rank=same;R;I}
+}
