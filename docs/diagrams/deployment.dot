@@ -1,0 +1,19 @@
+digraph Deployment {
+ graph [rankdir=TB bgcolor="transparent" nodesep=.4 ranksep=.35 pad=.15]
+ node [shape=box style="rounded,filled" fillcolor="#EDF4F7" color="#4B7086" fontname="DejaVu Sans" fontsize=12 margin=".16,.10"]
+ edge [color="#527189" fontname="DejaVu Sans" fontsize=10 arrowsize=.75]
+ subgraph cluster_laptop {
+ label="One laptop (localhost only)"; color="#8B9EAB"; style=rounded; fontname="DejaVu Sans"; fontsize=13;
+ P [label="Postman / benchmark client"]
+ A [label="Python HTTP process\n127.0.0.1:8000"]
+ I [label="Offline import process\ndata.py"]
+ C [label="Spreadsheet export\nresults.csv" fillcolor="#F4EBDD"]
+ D [shape=cylinder label="Local read-only SQLite\nresults.db" fillcolor="#DFEDE5"]
+ P -> A [label="HTTP loopback"]
+ A -> D [label="read"]
+ C -> I [label="read"]
+ I -> D [label="validated replacement\nAPI stopped"]
+ {rank=same;A;I}
+ {rank=same;P;C}
+ }
+}
