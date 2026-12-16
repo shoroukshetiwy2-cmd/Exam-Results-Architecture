@@ -1,0 +1,368 @@
+{
+  "info": {
+    "name": "Exam Results API \u2014 Before and After Tactics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "beforeUrl",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "afterUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Before tactics (synthetic baseline)",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{beforeUrl}}/health",
+              "host": [
+                "{{beforeUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Correct identity",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{beforeUrl}}/results",
+              "host": [
+                "{{beforeUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"5\",\n  \"national_id\": \"99000000000005\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong identity",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{beforeUrl}}/results",
+              "host": [
+                "{{beforeUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"5\",\n  \"national_id\": \"99000000000006\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown seat",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{beforeUrl}}/results",
+              "host": [
+                "{{beforeUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"999999999\",\n  \"national_id\": \"99000000000006\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid input",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{beforeUrl}}/results",
+              "host": [
+                "{{beforeUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"1' OR '1'='1\",\n  \"national_id\": \"99000000000001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "After tactics (improved)",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{afterUrl}}/health",
+              "host": [
+                "{{afterUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Correct identity",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{afterUrl}}/results",
+              "host": [
+                "{{afterUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"5\",\n  \"national_id\": \"99000000000005\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wrong identity",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{afterUrl}}/results",
+              "host": [
+                "{{afterUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"5\",\n  \"national_id\": \"99000000000006\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Unknown seat",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{afterUrl}}/results",
+              "host": [
+                "{{afterUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"999999999\",\n  \"national_id\": \"99000000000006\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid input",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{afterUrl}}/results",
+              "host": [
+                "{{afterUrl}}"
+              ],
+              "path": [
+                "results"
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"seat\": \"1' OR '1'='1\",\n  \"national_id\": \"99000000000001\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
