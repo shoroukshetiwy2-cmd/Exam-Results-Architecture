@@ -1,0 +1,27 @@
+Preparing 600,000 synthetic rows ...
+Running before ...
+{
+  "valid_correct": 200,
+  "requests": 200,
+  "p95_ms": 385.16,
+  "mean_ms": 241.0,
+  "elapsed_s": 2.507,
+  "requests_per_second": 79.79,
+  "unauthorized_leaks": 200,
+  "unauthorized_denied": 0,
+  "malformed_status": 400
+}
+Running after ...
+{
+  "valid_correct": 200,
+  "requests": 200,
+  "p95_ms": 82.1,
+  "mean_ms": 59.88,
+  "elapsed_s": 0.646,
+  "requests_per_second": 309.63,
+  "unauthorized_leaks": 0,
+  "unauthorized_denied": 200,
+  "malformed_status": 400
+}
+Top scenarios: PASS
+Saved evidence/benchmark.json

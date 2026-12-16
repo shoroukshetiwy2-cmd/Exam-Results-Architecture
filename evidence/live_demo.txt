@@ -1,0 +1,5 @@
+BEFORE | valid identity | HTTP 200 | {'seat': '5', 'score': 85}
+BEFORE | wrong identity | HTTP 200 | {'seat': '5', 'score': 85}
+AFTER | valid identity | HTTP 200 | {'seat': '5', 'score': 85}
+AFTER | wrong identity | HTTP 404 | {'error': 'Result not found'}
+All four demo checks passed (synthetic records only).
