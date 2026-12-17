@@ -3,6 +3,7 @@ import csv
 import os
 import sqlite3
 import tempfile
+from contextlib import closing
 from pathlib import Path
 
 HEADERS = ["seat", "national_id", "score"]
@@ -28,7 +29,7 @@ def import_csv(source, destination, expected_count=None):
     fd, temp = tempfile.mkstemp(dir=destination.parent, suffix=".db")
     os.close(fd)
     try:
-        with sqlite3.connect(temp) as db, open(source, newline="", encoding="utf-8-sig") as f:
+        with closing(sqlite3.connect(temp)) as db, db, open(source, newline="", encoding="utf-8-sig") as f:
             db.execute("CREATE TABLE results (seat TEXT NOT NULL, national_id TEXT NOT NULL, score INTEGER NOT NULL)")
             db.execute("CREATE UNIQUE INDEX seat_index ON results(seat)")
             db.execute("CREATE UNIQUE INDEX id_index ON results(national_id)")
